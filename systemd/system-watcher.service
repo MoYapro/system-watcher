@@ -1,0 +1,10 @@
+[Unit]
+Description=Scan the system journal and system checks for problems with a local LLM
+Documentation=file://%h/projects/system-watcher/documentation.md
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/system-watcher scan --scheduled
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=30min

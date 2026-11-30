@@ -1,0 +1,10 @@
+[Unit]
+Description=Journal scan 5 min after boot, then hourly (skipped while the GPU is busy)
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=1h
+RandomizedDelaySec=2min
+
+[Install]
+WantedBy=timers.target
